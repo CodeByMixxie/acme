@@ -7,8 +7,8 @@
     --line: #eee;
     --page: #fdf6f6;
     --white: #fff;
-    --font-heading: Georgia, serif;
-    --font-body: Arial, sans-serif;
+    --font-heading: "Playfair Display", Georgia, serif;
+    --font-body: "Inter", Arial, sans-serif;
 }
 
 *,
@@ -193,6 +193,92 @@ button:focus-visible {
     object-fit: cover;
 }
 
+/* Features */
+.features {
+    width: min(1100px, 100% - 32px);
+    margin: 64px auto;
+    text-align: center;
+}
+
+.features h2 {
+    margin-bottom: 32px;
+    font-family: var(--font-heading);
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+/* 4 columns, then 2 and 1 on smaller screens (see media queries) */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    padding: 32px 24px;
+    border-radius: 12px;
+    background: var(--white);
+}
+
+.card i {
+    margin-bottom: 16px;
+    color: var(--pink);
+    font-size: 1.6rem;
+}
+
+.card h3 {
+    margin-bottom: 8px;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Footer */
+.site-footer {
+    border-top: 1px solid var(--line);
+    background: var(--white);
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    width: min(1100px, 100% - 32px);
+    margin: 0 auto;
+    padding: 24px 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 24px;
+}
+
+.footer-links a {
+    display: block;
+    padding: 8px 0;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: var(--pink-dark);
+}
+
+/* Small laptops and tablets */
+@media (max-width: 1024px) {
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 /* Tablets and phones */
 @media (max-width: 768px) {
     .navbar {
@@ -220,6 +306,13 @@ button:focus-visible {
 
     .hero-image {
         min-height: 280px;
+    }
+}
+
+/* Small phones */
+@media (max-width: 520px) {
+    .feature-grid {
+        grid-template-columns: 1fr;
     }
 }
 
