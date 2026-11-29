@@ -1,0 +1,231 @@
+/* Design tokens: change a colour or font once, here */
+:root {
+    --pink: #ed7b88;
+    --pink-dark: #b83f50;
+    --text: #252525;
+    --muted: #666;
+    --line: #eee;
+    --page: #fdf6f6;
+    --white: #fff;
+    --font-heading: Georgia, serif;
+    --font-body: Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text);
+    background: var(--page);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--pink-dark);
+    outline-offset: 3px;
+}
+
+/* Navigation */
+.site-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+}
+
+.navbar {
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 0 clamp(20px, 5vw, 60px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: auto; /* pushes links and search to the right */
+    color: var(--text);
+    font-size: 1.1rem;
+    text-decoration: none;
+}
+
+.logo i {
+    color: var(--pink);
+    font-size: 1.25rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+    font-size: 0.875rem;
+}
+
+.nav-links a {
+    color: #555;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+    color: var(--pink-dark);
+}
+
+.icon-btn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: none;
+    color: #555;
+    cursor: pointer;
+}
+
+/* Hero */
+.hero {
+    display: grid;
+    grid-template-columns: 55fr 45fr;
+    width: min(1100px, 100% - 32px);
+    margin: 45px auto;
+    background: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.hero-text {
+    padding: clamp(28px, 5vw, 60px);
+}
+
+.hero-text h1 {
+    max-width: 14em;
+    margin-bottom: 16px;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+.hero-description {
+    max-width: 38ch;
+    margin-bottom: 24px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 24px;
+    border-radius: 4px;
+    background: var(--pink-dark);
+    color: var(--white);
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+    background: #9d3242;
+    transform: translateY(-2px);
+}
+
+/* Trusted brands */
+.trusted {
+    margin-top: 40px;
+}
+
+.trusted p {
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+.brands {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+    font-weight: bold;
+}
+
+.brands li:nth-child(1) {
+    font-family: cursive;
+    color: #1c4775;
+}
+
+.brands li:nth-child(2) {
+    color: #a8324a;
+}
+
+.brands li:nth-child(3) {
+    letter-spacing: 0.15em;
+}
+
+/* Hero image */
+.hero-image {
+    position: relative;
+    min-height: 345px;
+}
+
+.hero-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Tablets and phones */
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        column-gap: 16px;
+        padding-top: 12px;
+    }
+
+    .nav-links {
+        order: 3; /* moves links onto their own row */
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 12px 0;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        margin: 16px auto;
+    }
+
+    .hero-image {
+        min-height: 280px;
+    }
+}
+
+/* Respect users who turn off animations */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
