@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acme Beauty Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="dashboard">
+        <header>
+            <a href="../index.html" class="back-link">&larr; Back to home</a>
+            <h1>Product dashboard</h1>
+            <p>Sample data for demonstration</p>
+        </header>
+
+        <form class="filters" id="filters">
+            <label>
+                Search
+                <input type="search" id="search" placeholder="Product name" autocomplete="off">
+            </label>
+            <label>
+                Category
+                <select id="category">
+                    <option value="all">All categories</option>
+                </select>
+            </label>
+            <label>
+                Stock
+                <select id="stock">
+                    <option value="all">Any stock level</option>
+                    <option value="in">In stock</option>
+                    <option value="low">Low stock</option>
+                    <option value="out">Out of stock</option>
+                </select>
+            </label>
+            <label>
+                Sort by
+                <select id="sort">
+                    <option value="sold">Best selling</option>
+                    <option value="name">Name (A to Z)</option>
+                    <option value="priceLow">Price: low to high</option>
+                    <option value="priceHigh">Price: high to low</option>
+                </select>
+            </label>
+            <label>
+                <span>Max price: <output id="priceValue" for="price"></output></span>
+                <input type="range" id="price" step="1">
+            </label>
+            <button type="reset">Reset filters</button>
+        </form>
+
+        <dl class="stats">
+            <div><dt>Products</dt><dd id="statCount"></dd></div>
+            <div><dt>Units sold</dt><dd id="statSold"></dd></div>
+            <div><dt>Revenue</dt><dd id="statRevenue"></dd></div>
+            <div><dt>Average rating</dt><dd id="statRating"></dd></div>
+        </dl>
+
+        <section class="panel">
+            <h2>Units sold by category</h2>
+            <ul class="chart" id="chart"></ul>
+        </section>
+
+        <section class="panel">
+            <h2>Products</h2>
+            <p class="result-count" id="resultCount" role="status"></p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Product table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Product</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Price</th>
+                            <th scope="col">Sold</th>
+                            <th scope="col">Rating</th>
+                            <th scope="col">Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </div>
+            <p class="empty" id="empty" hidden>No products match these filters.</p>
+        </section>
+    </main>
+</body>
+</html>
