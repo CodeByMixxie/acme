@@ -209,7 +209,7 @@ button:focus-visible {
 /* 4 columns, then 2 and 1 on smaller screens (see media queries) */
 .feature-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: 1fr; /* phone: 1 column */
     gap: 20px;
 }
 
@@ -273,11 +273,11 @@ button:focus-visible {
 }
 
 /* Small laptops and tablets */
-@media (max-width: 1024px) {
+/*@media (max-width: 1024px) {
     .feature-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-}
+}*/
 
 /* Tablets and phones */
 @media (max-width: 768px) {
@@ -309,10 +309,24 @@ button:focus-visible {
     }
 }
 
-/* Small phones */
+/* Small phones 
 @media (max-width: 520px) {
     .feature-grid {
         grid-template-columns: 1fr;
+    }
+} */
+
+/* Tablet and up: 2 columns */
+@media (min-width: 600px) {
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Desktop: 4 columns */
+@media (min-width: 1024px) {
+    .feature-grid {
+        grid-template-columns: repeat(4, 1fr);
     }
 }
 
