@@ -2,6 +2,7 @@
 :root {
     --pink: #ed7b88;
     --pink-dark: #b83f50;
+    --pink-darker: #9d3242;
     --text: #252525;
     --muted: #666;
     --line: #eee;
@@ -40,6 +41,11 @@ button:focus-visible {
     outline-offset: 3px;
 }
 
+/* ==========================================================
+   BASE STYLES = PHONE LAYOUT
+   Bigger screens add to these in the min-width queries below
+   ========================================================== */
+
 /* Navigation */
 .site-header {
     background: var(--white);
@@ -49,17 +55,17 @@ button:focus-visible {
 .navbar {
     min-height: 70px;
     display: flex;
-    flex-wrap: wrap;                       /* new */
+    flex-wrap: wrap;
     align-items: center;
-    column-gap: 16px;                      /* replaces gap: 35px */
-    padding: 12px clamp(20px, 5vw, 60px) 0; /* phone padding */
+    column-gap: 16px;
+    padding: 12px clamp(20px, 5vw, 60px) 0;
 }
 
 .logo {
     display: flex;
     align-items: center;
     gap: 6px;
-    margin-right: auto; /* pushes links and search to the right */
+    margin-right: auto; /* pushes the search button to the right */
     color: var(--text);
     font-size: 1.1rem;
     text-decoration: none;
@@ -72,21 +78,21 @@ button:focus-visible {
 
 .nav-links {
     display: flex;
-    order: 3;                              /* new: links drop to their own row */
-    width: 100%;                           /* new */
-    justify-content: space-between;        /* new */
-    gap: 12px;                             /* replaces gap: 35px */
+    order: 3; /* links drop onto their own row */
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
     font-size: 0.875rem;
 }
 
 .nav-links a {
-    display: block;                        /* new: bigger tap area */
-    padding: 12px 0;                       /* new */
+    display: block; /* bigger tap area */
+    padding: 14px 0;
     color: #555;
     text-decoration: none;
     transition: color 0.2s;
 }
-.nav-links a:hover,
+
 .nav-links a[aria-current="page"] {
     color: var(--pink-dark);
 }
@@ -94,8 +100,8 @@ button:focus-visible {
 .icon-btn {
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     border: none;
     background: none;
     color: #555;
@@ -105,12 +111,12 @@ button:focus-visible {
 /* Hero */
 .hero {
     display: grid;
+    grid-template-columns: 1fr;
     width: min(1100px, 100% - 32px);
+    margin: 16px auto;
     background: var(--white);
     border-radius: 15px;
     overflow: hidden;
-    grid-template-columns: 1fr;   /* was 55fr 45fr */
-    margin: 16px auto;            /* was 45px auto */
 }
 
 .hero-text {
@@ -135,7 +141,7 @@ button:focus-visible {
 
 .btn {
     display: inline-block;
-    padding: 14px 24px;
+    padding: 16px 24px;
     border-radius: 4px;
     background: var(--pink-dark);
     color: var(--white);
@@ -145,11 +151,6 @@ button:focus-visible {
     text-transform: uppercase;
     text-decoration: none;
     transition: background-color 0.2s, transform 0.2s;
-}
-
-.btn:hover {
-    background: #9d3242;
-    transform: translateY(-2px);
 }
 
 /* Trusted brands */
@@ -201,7 +202,7 @@ button:focus-visible {
 /* Features */
 .features {
     width: min(1100px, 100% - 32px);
-    margin: 64px auto;
+    margin: 48px auto;
     text-align: center;
 }
 
@@ -211,7 +212,6 @@ button:focus-visible {
     font-size: clamp(1.6rem, 3vw, 2.1rem);
 }
 
-/* 4 columns, then 2 and 1 on smaller screens (see media queries) */
 .feature-grid {
     display: grid;
     grid-template-columns: 1fr; /* phone: 1 column */
@@ -268,74 +268,23 @@ button:focus-visible {
 
 .footer-links a {
     display: block;
-    padding: 8px 0;
+    padding: 14px 0; /* 44px-tall tap area */
     color: var(--muted);
     text-decoration: none;
 }
 
-.footer-links a:hover {
-    color: var(--pink-dark);
-}
+/* ==========================================================
+   LARGER SCREENS (each query only adds or overrides)
+   ========================================================== */
 
-/* Small laptops and tablets */
-/*@media (max-width: 1024px) {
-    .feature-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}*/
-
-/* Tablets and phones 
-@media (max-width: 768px) {
-    .navbar {
-        flex-wrap: wrap;
-        column-gap: 16px;
-        padding-top: 12px;
-    }
-
-    .nav-links {
-        order: 3; 
-        width: 100%;
-        justify-content: space-between;
-        gap: 12px;
-    }
-
-    .nav-links a {
-        display: block;
-        padding: 12px 0;
-    }
-
-    .hero {
-        grid-template-columns: 1fr;
-        margin: 16px auto;
-    }
-
-    .hero-image {
-        min-height: 280px;
-    }
-} */
-
-/* Small phones 
-@media (max-width: 520px) {
-    .feature-grid {
-        grid-template-columns: 1fr;
-    }
-} */
-
-/* Tablet and up: 2 columns */
+/* Small tablets: 2 feature columns */
 @media (min-width: 600px) {
     .feature-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-/* Desktop: 4 columns */
-@media (min-width: 1024px) {
-    .feature-grid {
-        grid-template-columns: repeat(4, 1fr);
-    }
-}
-
-/* Tablet and up: desktop navbar and two-column hero */
+/* Tablets: one-row navbar and two-column hero */
 @media (min-width: 768px) {
     .navbar {
         flex-wrap: nowrap;
@@ -358,6 +307,49 @@ button:focus-visible {
     .hero-image {
         min-height: 345px;
     }
+
+    .features {
+        margin: 64px auto;
+    }
+}
+
+/* Desktops: 4 feature columns */
+@media (min-width: 1024px) {
+    .feature-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ==========================================================
+   TOUCH AND HOVER
+   ========================================================== */
+
+/* Hover effects for mouse and trackpad only, so phones never get stuck ones */
+@media (hover: hover) {
+    .nav-links a:hover,
+    .footer-links a:hover {
+        color: var(--pink-dark);
+    }
+
+    .btn:hover {
+        background: var(--pink-darker);
+        transform: translateY(-2px);
+    }
+}
+
+/* Press feedback for touch (placed after hover so a press always wins) */
+.nav-links a:active,
+.footer-links a:active {
+    color: var(--pink-dark);
+}
+
+.btn:active {
+    background: var(--pink-darker);
+    transform: scale(0.97);
+}
+
+.icon-btn:active {
+    background: var(--line);
 }
 
 /* Respect users who turn off animations */
