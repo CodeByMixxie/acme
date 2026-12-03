@@ -49,9 +49,10 @@ button:focus-visible {
 .navbar {
     min-height: 70px;
     display: flex;
+    flex-wrap: wrap;                       /* new */
     align-items: center;
-    gap: 35px;
-    padding: 0 clamp(20px, 5vw, 60px);
+    column-gap: 16px;                      /* replaces gap: 35px */
+    padding: 12px clamp(20px, 5vw, 60px) 0; /* phone padding */
 }
 
 .logo {
@@ -71,16 +72,20 @@ button:focus-visible {
 
 .nav-links {
     display: flex;
-    gap: 35px;
+    order: 3;                              /* new: links drop to their own row */
+    width: 100%;                           /* new */
+    justify-content: space-between;        /* new */
+    gap: 12px;                             /* replaces gap: 35px */
     font-size: 0.875rem;
 }
 
 .nav-links a {
+    display: block;                        /* new: bigger tap area */
+    padding: 12px 0;                       /* new */
     color: #555;
     text-decoration: none;
     transition: color 0.2s;
 }
-
 .nav-links a:hover,
 .nav-links a[aria-current="page"] {
     color: var(--pink-dark);
@@ -100,12 +105,12 @@ button:focus-visible {
 /* Hero */
 .hero {
     display: grid;
-    grid-template-columns: 55fr 45fr;
     width: min(1100px, 100% - 32px);
-    margin: 45px auto;
     background: var(--white);
     border-radius: 15px;
     overflow: hidden;
+    grid-template-columns: 1fr;   /* was 55fr 45fr */
+    margin: 16px auto;            /* was 45px auto */
 }
 
 .hero-text {
@@ -182,7 +187,7 @@ button:focus-visible {
 /* Hero image */
 .hero-image {
     position: relative;
-    min-height: 345px;
+    min-height: 280px;
 }
 
 .hero-image img {
@@ -279,7 +284,7 @@ button:focus-visible {
     }
 }*/
 
-/* Tablets and phones */
+/* Tablets and phones 
 @media (max-width: 768px) {
     .navbar {
         flex-wrap: wrap;
@@ -288,7 +293,7 @@ button:focus-visible {
     }
 
     .nav-links {
-        order: 3; /* moves links onto their own row */
+        order: 3; 
         width: 100%;
         justify-content: space-between;
         gap: 12px;
@@ -307,7 +312,7 @@ button:focus-visible {
     .hero-image {
         min-height: 280px;
     }
-}
+} */
 
 /* Small phones 
 @media (max-width: 520px) {
@@ -327,6 +332,31 @@ button:focus-visible {
 @media (min-width: 1024px) {
     .feature-grid {
         grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Tablet and up: desktop navbar and two-column hero */
+@media (min-width: 768px) {
+    .navbar {
+        flex-wrap: nowrap;
+        gap: 35px;
+        padding-top: 0;
+    }
+
+    .nav-links {
+        order: 0;
+        width: auto;
+        justify-content: flex-start;
+        gap: 35px;
+    }
+
+    .hero {
+        grid-template-columns: 55fr 45fr;
+        margin: 45px auto;
+    }
+
+    .hero-image {
+        min-height: 345px;
     }
 }
 
